@@ -9,14 +9,13 @@ public class MemberController : Controller
 
     public MemberController(IMemberService memberService) => _memberService = memberService;
 
-    // GET /Member
     public async Task<IActionResult> Index(CancellationToken ct)
     {
         var members = await _memberService.GetAllMembersAsync(ct);
         return View(members);
     }
 
-    // GET /Member/Details/5
+    
     public async Task<IActionResult> Details(int id, CancellationToken ct)
     {
         var member = await _memberService.GetMemberDetailsAsync(id, ct);

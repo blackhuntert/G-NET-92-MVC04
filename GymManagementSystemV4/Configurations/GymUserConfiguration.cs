@@ -15,7 +15,6 @@ public class GymUserConfiguration<T> : IEntityTypeConfiguration<T> where T : Gym
         builder.HasIndex(x => x.Phone).IsUnique();
         builder.OwnsOne(x => x.Address);
 
-        // Constraint names must be unique in the database, so prefix with the type name
         builder.ToTable(t =>
         {
             t.HasCheckConstraint($"{typeof(T).Name}_Email_FormatCheck", "Email like '_%@_%._%'");
