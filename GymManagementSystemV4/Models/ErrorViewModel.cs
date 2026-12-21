@@ -1,3 +1,5 @@
+
+
 namespace GymManagementSystemV4.Models
 {
     public class ErrorViewModel
